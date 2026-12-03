@@ -1,3 +1,124 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+/*
+ * Modo oscuro. La clase "dark" en <html> la pone public/js/tema.js (antes de pintar) y el selector de la
+ * barra lateral (resources/js/theme.js). En vez de repetir dark: en cada vista, aqui se reinterpretan las
+ * utilidades de color que usa la aplicacion. Una clase de color nueva en una vista necesita su regla aqui.
+ */
+:root { color-scheme: light; }
+.dark {
+    color-scheme: dark;
+    --o-fondo: #0b1513;
+    --o-sup: #12201d;
+    --o-sup2: #192b27;
+    --o-sup3: #213833;
+    --o-borde: rgb(255 255 255 / 0.08);
+    --o-borde2: rgb(255 255 255 / 0.16);
+    --o-texto: #e4eeeb;
+    --o-texto2: #b6c7c2;
+    --o-texto3: #8fa39d;
+    --o-marca: #86d6c1;
+    --o-enlace: #6fcab3;
+}
+
+/* Superficies */
+.dark body, .dark .bg-brand-mist.min-h-screen { background-color: var(--o-fondo); color: var(--o-texto); }
+.dark .bg-white, .dark .group-hover\:bg-white:is(:where(.group):hover *), .dark .focus\:bg-white:focus { background-color: var(--o-sup); }
+.dark .bg-brand-mist, .dark .bg-gray-50, .dark .bg-gray-100 { background-color: var(--o-sup2); }
+.dark body.bg-brand-mist { background-color: var(--o-fondo); }
+.dark .bg-brand-mist\/40, .dark .bg-brand-mist\/50, .dark .bg-brand-mist\/60, .dark .bg-brand-mist\/70 { background-color: rgb(25 43 39 / 0.7); }
+.dark .bg-gray-200, .dark .bg-gray-300, .dark .bg-brand-green\/10, .dark .bg-brand-mint\/15, .dark .bg-brand-mint\/20, .dark .bg-brand-mint\/30 { background-color: var(--o-sup3); }
+.dark .hover\:bg-brand-mist:hover, .dark .hover\:bg-brand-mist\/60:hover, .dark .hover\:bg-white:hover,
+.dark .hover\:bg-brand-teal\/5:hover, .dark .hover\:file\:bg-brand-mist::file-selector-button:hover { background-color: var(--o-sup3); }
+.dark .shadow-sm, .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-md { --tw-shadow-color: rgb(0 0 0 / 0.4); }
+
+/* Texto */
+.dark .text-gray-900, .dark .text-gray-800 { color: var(--o-texto); }
+.dark .text-gray-700, .dark .text-gray-600 { color: var(--o-texto2); }
+.dark .text-gray-500, .dark .text-gray-400, .dark .disabled\:text-gray-600:disabled { color: var(--o-texto3); }
+.dark .text-brand-green, .dark .hover\:text-brand-green:hover, .dark .group-hover\:text-brand-green:is(:where(.group):hover *),
+.dark .focus\:text-brand-green:focus, .dark .file\:text-brand-green::file-selector-button { color: var(--o-marca); }
+.dark .text-brand-teal { color: var(--o-enlace); }
+.dark .text-red-700, .dark .text-red-800, .dark .text-red-900, .dark .hover\:text-red-800:hover,
+.dark .group-hover\:text-red-800:is(:where(.group):hover *) { color: #fca5a5; }
+.dark .text-amber-800, .dark .text-amber-900, .dark .text-amber-950 { color: #fcd34d; }
+.dark .text-sky-900, .dark .text-sky-950 { color: #7dd3fc; }
+/* Sobre verde de marca el texto sigue blanco (menu activo, botones primarios). */
+.dark .bg-brand-green, .dark .bg-brand-green .text-brand-green { color: #fff; }
+
+/* Bordes, divisores y anillos */
+.dark .border-gray-200, .dark .border-brand-green\/10, .dark .border-brand-green\/15,
+.dark .divide-brand-green\/10 > :not([hidden]) ~ :not([hidden]) { border-color: var(--o-borde); }
+.dark .border-gray-300, .dark .border-gray-500, .dark .border-brand-green\/30, .dark .border-brand-teal\/30 { border-color: var(--o-borde2); }
+.dark .ring-gray-300 { --tw-ring-color: var(--o-borde2); }
+
+/* Estados (fondos claros a tintes oscuros) */
+.dark .bg-red-50, .dark .bg-red-50\/50, .dark .bg-red-50\/60, .dark .bg-red-100 { background-color: rgb(127 29 29 / 0.32); }
+.dark .hover\:bg-red-50:hover { background-color: rgb(127 29 29 / 0.45); }
+.dark .bg-amber-50, .dark .bg-amber-50\/50, .dark .bg-amber-100 { background-color: rgb(120 53 15 / 0.32); }
+.dark .hover\:bg-amber-50:hover { background-color: rgb(120 53 15 / 0.45); }
+.dark .bg-sky-50, .dark .bg-sky-100 { background-color: rgb(12 74 110 / 0.4); }
+.dark .border-red-200 { border-color: rgb(248 113 113 / 0.35); }
+.dark .border-amber-300 { border-color: rgb(251 191 36 / 0.35); }
+.dark .ring-amber-300, .dark .ring-amber-400 { --tw-ring-color: rgb(251 191 36 / 0.4); }
+.dark .ring-sky-300 { --tw-ring-color: rgb(125 211 252 / 0.4); }
+
+/* Formularios: @tailwindcss/forms pinta un fondo blanco fijo. */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.dark select, .dark textarea {
+    background-color: var(--o-sup2);
+    border-color: var(--o-borde2);
+    color: var(--o-texto);
+}
+.dark input::placeholder, .dark textarea::placeholder { color: var(--o-texto3); }
+.dark input:disabled, .dark select:disabled, .dark textarea:disabled { background-color: var(--o-sup); color: var(--o-texto3); }
+.dark [type="checkbox"]:not(:checked), .dark [type="radio"]:not(:checked) { background-color: var(--o-sup2); border-color: var(--o-borde2); }
+.dark .file\:bg-white::file-selector-button, .dark .file\:bg-brand-mist::file-selector-button { background-color: var(--o-sup3); color: var(--o-marca); }
+.dark progress { accent-color: var(--o-marca); }
+
+/* Variantes arbitrarias del componente de tabla y de la barra de avance. */
+.dark .\[\&_thead\]\:bg-brand-mist thead { background-color: var(--o-sup2); }
+.dark .\[\&_thead\]\:text-gray-700 thead { color: var(--o-texto2); }
+.dark .\[\&_thead\]\:border-brand-green\/15 thead { border-color: var(--o-borde); }
+.dark .\[\&_tbody_tr\:hover\]\:bg-brand-mist\/70 tbody tr:hover { background-color: rgb(33 56 51 / 0.6); }
+.dark .\[\&\:\:-webkit-progress-bar\]\:bg-gray-200::-webkit-progress-bar { background-color: var(--o-sup3); }
+
+/* El logotipo es verde oscuro: en modo oscuro va sobre una placa clara. */
+.dark .logo-placa { background-color: #f2f7f5; border-radius: 0.5rem; padding: 0.125rem 0.25rem; }
+
+/* Pantalla de carga (resources/js/pantalla-carga.js). Mismo bloque en Portal, Dashboard y Tickets. Colores fijos:
+   se ve igual en modo claro y oscuro. */
+.pantalla-carga { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 1.5rem; cursor: progress; }
+.pantalla-carga[data-estado] { display: flex; }
+.pantalla-carga-contenido { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; visibility: hidden; }
+.pantalla-carga[data-estado="visible"] { background: rgb(4 61 57 / 0.6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.pantalla-carga[data-estado="visible"] .pantalla-carga-contenido { visibility: visible; }
+.pantalla-carga-placa { background: #fff; border-radius: 1.25rem; padding: 0.5rem 1rem; box-shadow: 0 20px 45px rgb(0 0 0 / 0.25); }
+.pantalla-carga-placa img { display: block; width: min(15rem, 62vw); height: auto; }
+.pantalla-carga-puntos { display: flex; gap: 0.75rem; }
+.pantalla-carga-puntos span { width: 0.875rem; height: 0.875rem; border-radius: 9999px; background: #fff; animation: pantalla-carga-punto 1.2s ease-in-out infinite; }
+.pantalla-carga-puntos span:nth-child(2) { background: #70c2ad; animation-delay: 0.15s; }
+.pantalla-carga-puntos span:nth-child(3) { animation-delay: 0.3s; }
+.pantalla-carga-cerrar { min-height: 44px; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 0.5rem; padding: 0 1.25rem; color: #fff; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.pantalla-carga-cerrar[hidden] { display: none; }
+.pantalla-carga-cerrar:hover, .pantalla-carga-cerrar:focus-visible { background: rgb(255 255 255 / 0.15); }
+@keyframes pantalla-carga-punto {
+    0%, 70%, 100% { transform: translateY(0); opacity: 0.45; }
+    35% { transform: translateY(-0.625rem); opacity: 1; }
+}
+@keyframes pantalla-carga-latido {
+    0%, 70%, 100% { opacity: 0.35; }
+    35% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pantalla-carga-puntos span { animation-name: pantalla-carga-latido; }
+}
+@media print {
+    .pantalla-carga { display: none !important; }
+}

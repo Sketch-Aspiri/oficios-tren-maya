@@ -9,6 +9,16 @@ declare(strict_types=1);
 return [
     'sistema' => 'oficios',
 
+    // Destino del logo y de «Mis sistemas»; el portal es la puerta de entrada del ecosistema.
+    'portal_panel' => env('ECOSISTEMA_PORTAL_PANEL', 'https://zonaorientetm.tech/inicio'),
+
+    // Direcciones de cada sistema (selector de sistemas y pie).
+    'urls' => [
+        'dashboard' => rtrim((string) env('ECOSISTEMA_URL_DASHBOARD', 'https://dashboard.zonaorientetm.tech'), '/'),
+        'tickets' => rtrim((string) env('ECOSISTEMA_URL_TICKETS', 'https://tickets.zonaorientetm.tech'), '/'),
+        'oficios' => rtrim((string) env('ECOSISTEMA_URL_OFICIOS', 'https://oficios.zonaorientetm.tech'), '/'),
+    ],
+
     'puente' => [
         // MISMO valor que PORTAL_PUENTE_SECRETO_OFICIOS en el .env del portal (32+ caracteres aleatorios).
         // Sin el, las rutas /interno/portal no existen (404).

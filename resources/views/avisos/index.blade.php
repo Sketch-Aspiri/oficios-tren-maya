@@ -1,23 +1,30 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Avisos</h2>
-            <form method="POST" action="{{ route('avisos.leer-todos') }}">@csrf
-                <button class="text-sm underline">Marcar todos como leídos</button>
-            </form>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1>Avisos</h1>
+            @if ($avisos->contains(fn ($a) => $a->read_at === null))
+                <form method="POST" action="{{ route('avisos.leer-todos') }}">@csrf
+                    <x-secondary-button type="submit">Marcar todos como leídos</x-secondary-button>
+                </form>
+            @endif
         </div>
     </x-slot>
 
-    <div class="py-8 max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-2">
-        @forelse ($avisos as $a)
-            <a href="{{ route('avisos.abrir', $a->id) }}" class="block bg-white p-4 rounded shadow-sm {{ $a->read_at ? 'text-gray-500' : 'font-semibold border-l-4 border-indigo-600' }}">
-                {{ $a->data['mensaje'] ?? 'Aviso' }}
-                <span class="block text-xs font-normal text-gray-500">{{ $a->created_at->format('d/m/Y H:i') }}</span>
-            </a>
-        @empty
-            <p class="p-6 text-center text-gray-500">No tienes avisos.</p>
-        @endforelse
+    @if ($avisos->isEmpty())
+        <x-card><x-empty-state icon="bell" title="No tienes avisos." description="Aquí aparecerán los oficios que te turnen y los que estén por vencer." /></x-card>
+    @else
+        <ul class="max-w-3xl space-y-2">
+            @foreach ($avisos as $a)
+                <li>
+                    <a href="{{ route('avisos.abrir', $a->id) }}" class="block rounded-xl border border-brand-green/10 bg-white p-4 shadow-sm transition hover:bg-brand-mist focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal {{ $a->read_at ? 'text-gray-600' : 'border-l-4 border-l-brand-teal font-semibold text-gray-900' }}">
+                        {{ $a->data['mensaje'] ?? 'Aviso' }}
+                        @unless ($a->read_at)<span class="sr-only"> (sin leer)</span>@endunless
+                        <span class="mt-1 block text-xs font-normal text-gray-600">{{ $a->created_at->timezone('America/Cancun')->format('d/m/Y H:i') }}</span>
+                    </a>
+                </li>
+            @endforeach
+        </ul>
 
         {{ $avisos->links() }}
-    </div>
+    @endif
 </x-app-layout>

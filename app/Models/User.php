@@ -31,4 +31,10 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Estacion::class);
     }
+
+    /** Oficios no guarda fotos de perfil: el componente muestra la inicial. */
+    public function avatarUrl(): ?string
+    {
+        return null;
+    }
 }

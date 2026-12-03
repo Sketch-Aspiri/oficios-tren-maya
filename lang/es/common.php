@@ -1,0 +1,58 @@
+<?php
+
+return [
+    'loading' => 'Cargando…',
+    'close_loading' => 'Cerrar',
+    'validation_ui' => [
+        'required' => 'Este campo es obligatorio.',
+        'choose' => 'Elige una opción.',
+        'checkbox' => 'Marca esta casilla para continuar.',
+        'email' => 'Escribe un correo válido (ejemplo: nombre@dominio.com).',
+        'url' => 'Escribe un enlace válido que empiece con https://.',
+        'too_short' => 'Escribe al menos :min caracteres.',
+        'too_long' => 'Escribe como máximo :max caracteres.',
+        'min' => 'El valor mínimo es :min.',
+        'max' => 'El valor máximo es :max.',
+        'pattern' => 'El formato no es válido.',
+        'number' => 'Escribe un número.',
+        'invalid' => 'Revisa este campo.',
+    ],
+    'dialog' => [
+        'title' => '¿Confirmas esta acción?',
+        'confirm' => 'Sí, continuar',
+        'cancel' => 'Cancelar',
+    ],
+    'app_name' => 'Tren Maya Oficios',
+    'logo_alt' => 'Tren Maya — Sistema de Oficios',
+    'ecosystem' => [
+        'label' => 'Sistemas de la Zona Oriente',
+        'footer' => 'Sistema de Gestión Territorial Zona Oriente Tren Maya',
+        'dashboard' => 'Dashboard',
+        'tickets' => 'Tickets',
+        'oficios' => 'Oficios',
+    ],
+    'theme' => [
+        'label' => 'Tema',
+        'system' => 'Usar el tema del sistema',
+        'light' => 'Tema claro',
+        'dark' => 'Tema oscuro',
+    ],
+    'nav' => [
+        'oficios_section' => 'Correspondencia',
+        'oficios' => 'Oficios',
+        'new_emitted' => 'Nuevo emitido',
+        'new_received' => 'Nuevo recibido',
+        'notifications' => 'Avisos',
+        'profile' => 'Mi perfil',
+        'unread' => 'sin leer',
+        'open_menu' => 'Abrir menú',
+        'close_menu' => 'Cerrar menú',
+        'main' => 'Navegación principal',
+    ],
+    'required_note' => 'Los campos marcados con asterisco (*) son obligatorios.',
+    'flash' => [
+        'profile-updated' => 'Perfil actualizado.',
+        'password-updated' => 'Contraseña actualizada.',
+        'verification-link-sent' => 'Se envió un nuevo enlace de verificación a tu correo.',
+    ],
+];

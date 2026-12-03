@@ -4,11 +4,17 @@ use App\Http\Controllers\AvisoController;
 use App\Http\Controllers\OficioController;
 use App\Http\Controllers\OficioTurnoController;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('oficios.index'));
 
 Route::middleware('auth')->group(function () {
+    // Aviso de sesión por vencer (accesibilidad): cualquier petición la renueva; esta no hace nada más.
+    Route::get('/sesion/viva', fn (Request $request) => response()->noContent(
+        hash_equals((string) $request->session()->token(), (string) $request->header('X-CSRF-TOKEN')) ? 204 : 409,
+    ))->name('sesion.viva');
+
     Route::get('/dashboard', fn () => redirect()->route('oficios.index'))->name('dashboard');
 
     Route::prefix('oficios')->name('oficios.')->group(function () {

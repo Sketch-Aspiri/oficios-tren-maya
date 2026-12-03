@@ -1,106 +1,68 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
-                    </a>
-                </div>
+{{-- Fondo oscurecido del menú móvil --}}
+<div x-cloak x-show="menuOpen" x-on:click="closeMenu" class="fixed inset-0 z-30 bg-brand-green-dark/60 lg:hidden" aria-hidden="true"></div>
 
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        Oficios
-                    </x-nav-link>
-                    <x-nav-link :href="route('avisos.index')" :active="request()->routeIs('avisos.*')">
-                        Avisos @if (($n = auth()->user()->unreadNotifications()->count()) > 0)<span class="ms-1 px-2 rounded-full bg-red-600 text-white text-xs">{{ $n }}</span>@endif
-                    </x-nav-link>
-                </div>
-            </div>
-
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
-
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
-
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
-
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
-
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
+<aside x-cloak id="menu-principal" x-ref="menu" x-on:keydown.escape="closeMenu"
+    class="fixed inset-y-0 left-0 z-40 flex w-64 transform flex-col border-r border-brand-green/10 bg-white text-gray-800 shadow-xl transition-transform duration-200 motion-reduce:transition-none lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0 lg:shadow-none"
+    x-bind:class="panelClass"
+    aria-label="{{ config('app.name') }}"
+>
+    <div class="flex items-center justify-between border-b border-brand-green/10 px-4 py-3">
+        <a href="{{ config('ecosistema.portal_panel') ?: route('dashboard') }}" class="inline-flex rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2">
+            <x-application-logo class="h-16" />
+        </a>
+        <button type="button" x-on:click="closeMenu" x-ref="cerrarMenu" class="inline-flex h-11 w-11 items-center justify-center rounded-md text-brand-green hover:bg-brand-mist focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal lg:hidden" aria-label="{{ __('common.nav.close_menu') }}">
+            <x-icon name="close" />
+        </button>
     </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                Oficios
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('avisos.index')" :active="request()->routeIs('avisos.*')">
-                Avisos
-            </x-responsive-nav-link>
-        </div>
-
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
-
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
-
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
-            </div>
-        </div>
+    <div class="border-b border-brand-green/10 px-3 py-2">
+        <x-ecosistema-selector class="flex w-full [&>a]:min-w-0 [&>a]:flex-1 [&>a]:justify-center [&>a]:gap-1 [&>a]:px-1.5 [&>a]:text-[0.8125rem]" />
     </div>
-</nav>
+
+    <nav class="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" aria-label="{{ __('common.nav.main') }}">
+        <x-nav-heading class="!pt-1">{{ __('common.nav.oficios_section') }}</x-nav-heading>
+        <x-sidebar-link icon="mail" :href="route('oficios.index')" :active="request()->routeIs('oficios.index', 'oficios.show')">
+            {{ __('common.nav.oficios') }}
+        </x-sidebar-link>
+        @can('create', \App\Models\Oficio::class)
+            <x-sidebar-link icon="plus" :href="route('oficios.create', ['tipo' => 'emitido'])" :active="request()->routeIs('oficios.create') && request('tipo') !== 'recibido'">
+                {{ __('common.nav.new_emitted') }}
+            </x-sidebar-link>
+            <x-sidebar-link icon="inbox" :href="route('oficios.create', ['tipo' => 'recibido'])" :active="request()->routeIs('oficios.create') && request('tipo') === 'recibido'">
+                {{ __('common.nav.new_received') }}
+            </x-sidebar-link>
+        @endcan
+
+        <x-sidebar-link icon="bell" :href="route('avisos.index')" :active="request()->routeIs('avisos.*')">
+            <span class="flex w-full items-center justify-between gap-2">
+                {{ __('common.nav.notifications') }}
+                @if (($sinLeer = auth()->user()->unreadNotifications()->count()) > 0)
+                    <span class="inline-flex min-w-[1.5rem] justify-center rounded-full bg-red-700 px-2 py-0.5 text-xs font-bold text-white">{{ $sinLeer }}</span>
+                    <span class="sr-only">{{ __('common.nav.unread') }}</span>
+                @endif
+            </span>
+        </x-sidebar-link>
+    </nav>
+
+    <div class="space-y-0.5 border-t border-brand-green/10 bg-brand-mist/60 px-3 py-3">
+        <div class="flex items-center gap-3 px-3 pb-2">
+            <x-user-avatar :user="auth()->user()" />
+            <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-gray-900">{{ auth()->user()->name }}</p>
+                <p class="truncate text-xs text-gray-600">{{ auth()->user()->getRoleNames()->first() ?? auth()->user()->email }}</p>
+            </div>
+        </div>
+        <x-theme-toggle class="pb-2" />
+        <x-panel-accesibilidad variante="texto" class="px-3 pb-2"><x-theme-toggle class="!px-0" /></x-panel-accesibilidad>
+        <x-sidebar-link icon="user" :href="route('profile.edit')" :active="request()->routeIs('profile.*')">
+            {{ __('common.nav.profile') }}
+        </x-sidebar-link>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="group flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-gray-700 hover:bg-white hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal">
+                <x-icon name="logout" class="h-5 w-5 shrink-0 text-gray-600 group-hover:text-red-800" />
+                {{ __('auth.logout') }}
+            </button>
+        </form>
+    </div>
+</aside>
