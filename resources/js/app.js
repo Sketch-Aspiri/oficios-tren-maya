@@ -13,6 +13,7 @@ import { registerTheme } from './theme.js';
 import { registrarAccesibilidad } from './accesibilidad.js';
 import { iniciarAccesibilidad } from './accesibilidad-base.js';
 import '../css/accesibilidad.css';
+import { iniciarTemayin } from './temayin.js';
 
 window.Alpine = Alpine;
 
@@ -158,3 +159,4 @@ registrarAccesibilidad(Alpine);
 
 Alpine.start();
 iniciarAccesibilidad(document, window);
+iniciarTemayin();

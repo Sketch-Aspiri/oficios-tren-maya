@@ -39,6 +39,7 @@
         </div>
 
         <x-app-ui />
+        <x-temayin-asistente />
         <x-accesibilidad-base />
     </body>
 </html>

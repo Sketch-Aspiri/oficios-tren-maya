@@ -4,6 +4,7 @@ use App\Http\Controllers\AvisoController;
 use App\Http\Controllers\OficioController;
 use App\Http\Controllers\OficioTurnoController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TemayinChatController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,9 @@ Route::middleware('auth')->group(function () {
     ))->name('sesion.viva');
 
     Route::get('/dashboard', fn () => redirect()->route('oficios.index'))->name('dashboard');
+
+    // Pregunta del widget de Temayin a Temayin IA (servidor a servidor, con la clave de IA de la propia persona).
+    Route::post('/temayin/chat', TemayinChatController::class)->middleware('throttle:temayin-chat')->name('temayin.chat');
 
     Route::prefix('oficios')->name('oficios.')->group(function () {
         Route::get('/', [OficioController::class, 'index'])->name('index');

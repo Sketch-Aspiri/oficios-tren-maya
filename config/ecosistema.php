@@ -30,4 +30,17 @@ return [
         'ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('ECOSISTEMA_PUENTE_IPS', ''))))),
         'ventana_segundos' => 300,
     ],
+    // Temayin IA (chatbot con los manuales; cada persona usa su propia clave de IA). El widget de Temayin le pregunta por el
+    // servidor (nunca desde el navegador), firmado con TEMAYIN_PUENTE_SECRETO_OFICIOS (el MISMO valor en el .env de Temayin; 32+
+    // caracteres). Sin secreto el widget no se muestra.
+    'temayin' => [
+        'url' => rtrim((string) env('ECOSISTEMA_TEMAYIN_URL', 'https://temayin.zonaorientetm.tech'), '/'),
+        'puente_url' => rtrim((string) (env('ECOSISTEMA_PUENTE_TEMAYIN_URL') ?: env('ECOSISTEMA_TEMAYIN_URL', 'https://temayin.zonaorientetm.tech')), '/'),
+        'secreto' => env('TEMAYIN_PUENTE_SECRETO_OFICIOS'),
+        // Portal: de ahi salen los tutoriales que cita Temayin.
+        'portal_url' => rtrim((string) env('ECOSISTEMA_PORTAL_INICIO_URL', 'https://zonaorientetm.tech'), '/'),
+        // Debe superar el tiempo que Temayin espera a la IA del proveedor (60 s).
+        'timeout' => 70,
+        'limite_por_minuto' => 6,
+    ],
 ];
