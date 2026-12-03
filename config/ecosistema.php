@@ -12,6 +12,9 @@ return [
     // Destino del logo y de «Mis sistemas»; el portal es la puerta de entrada del ecosistema.
     'portal_panel' => env('ECOSISTEMA_PORTAL_PANEL', 'https://zonaorientetm.tech/inicio'),
 
+    // Enlace propio de Oficios para el selector (mismo nombre de clave que en Dashboard y Tickets).
+    'oficios_enlace' => rtrim((string) env('ECOSISTEMA_URL_OFICIOS', 'https://oficios.zonaorientetm.tech'), '/'),
+
     // Direcciones de cada sistema (selector de sistemas y pie).
     'urls' => [
         'dashboard' => rtrim((string) env('ECOSISTEMA_URL_DASHBOARD', 'https://dashboard.zonaorientetm.tech'), '/'),
