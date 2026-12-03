@@ -68,7 +68,11 @@ class OficioController extends Controller
     {
         $oficio = Oficio::query()->visiblesPara($request->user())->with(['estacion', 'creador', 'respondeA'])->findOrFail($oficio);
 
-        return view('oficios.show', ['oficio' => $oficio]);
+        $candidatos = $request->user()->can('update', $oficio)
+            ? app(\App\Services\Oficios\TurnadoService::class)->candidatos($oficio, $request->user())
+            : collect();
+
+        return view('oficios.show', ['oficio' => $oficio, 'candidatos' => $candidatos]);
     }
 
     public function estado(Request $request, int $oficio): RedirectResponse

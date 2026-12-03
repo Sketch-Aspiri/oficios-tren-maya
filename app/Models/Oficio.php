@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
@@ -55,18 +56,30 @@ class Oficio extends Model
         return $this->belongsTo(self::class, 'responde_a_id');
     }
 
-    /** Oficios que el usuario puede ver; lo ajeno no existe para el (404). */
+    /** Oficios que el usuario puede ver (zona, su estacion o los que le turnaron); lo ajeno es 404. */
     public function scopeVisiblesPara(Builder $query, User $user): Builder
     {
         if ($user->hasAnyRole(\App\Support\Roles::ZONA)) {
             return $query;
         }
 
-        if ($user->hasRole(\App\Support\Roles::ESTACION) && $user->estacion_id !== null) {
-            return $query->where('estacion_id', $user->estacion_id);
-        }
+        return $query->where(function (Builder $q) use ($user) {
+            $q->whereHas('turnos', fn ($t) => $t->where('user_id', $user->id));
 
-        return $query->whereRaw('1 = 0');
+            if ($user->hasRole(\App\Support\Roles::ESTACION) && $user->estacion_id !== null) {
+                $q->orWhere('estacion_id', $user->estacion_id);
+            }
+        });
+    }
+
+    public function turnos(): HasMany
+    {
+        return $this->hasMany(OficioTurno::class);
+    }
+
+    public function avisos(): HasMany
+    {
+        return $this->hasMany(OficioAviso::class);
     }
 
     public function scopeVencidos(Builder $query): Builder

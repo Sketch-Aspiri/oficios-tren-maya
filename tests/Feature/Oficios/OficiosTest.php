@@ -129,7 +129,7 @@ class OficiosTest extends TestCase
 
     public function test_personal_no_accede_y_edificio_solo_lee(): void
     {
-        $this->actingAs($this->usuario(Roles::PERSONAL))->get(route('oficios.index'))->assertForbidden();
+        $this->actingAs($this->usuario(Roles::PERSONAL))->get(route('oficios.index'))->assertOk();
 
         $edificio = $this->usuario(Roles::EDIFICIO);
         $this->actingAs($edificio)->get(route('oficios.index'))->assertOk();

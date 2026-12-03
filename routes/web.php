@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AvisoController;
 use App\Http\Controllers\OficioController;
+use App\Http\Controllers\OficioTurnoController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +19,15 @@ Route::middleware('auth')->group(function () {
         Route::put('{oficio}/estado', [OficioController::class, 'estado'])->whereNumber('oficio')->name('estado');
         Route::get('{oficio}/adjunto', [OficioController::class, 'descargar'])->whereNumber('oficio')->name('descargar');
         Route::delete('{oficio}', [OficioController::class, 'destroy'])->whereNumber('oficio')->name('destroy');
+        Route::post('{oficio}/turnos', [OficioTurnoController::class, 'store'])->whereNumber('oficio')->name('turnos.store');
+        Route::post('{oficio}/turnos/{turno}/atender', [OficioTurnoController::class, 'atender'])
+            ->whereNumber(['oficio', 'turno'])->name('turnos.atender');
+    });
+
+    Route::prefix('avisos')->name('avisos.')->group(function () {
+        Route::get('/', [AvisoController::class, 'index'])->name('index');
+        Route::post('leer-todos', [AvisoController::class, 'leerTodos'])->name('leer-todos');
+        Route::get('{aviso}', [AvisoController::class, 'abrir'])->name('abrir');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

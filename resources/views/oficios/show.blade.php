@@ -25,6 +25,45 @@
             @endif
         </dl>
 
+        <section class="bg-white p-6 shadow-sm rounded space-y-3" aria-labelledby="turnos-titulo">
+            <h3 id="turnos-titulo" class="font-semibold">Turnado</h3>
+            @forelse ($oficio->turnos()->with('usuario')->get() as $t)
+                <div class="flex items-center justify-between text-sm border-t pt-2">
+                    <div>
+                        {{ $t->usuario->name }}
+                        @if ($t->instrucciones)<span class="block text-gray-500">{{ $t->instrucciones }}</span>@endif
+                    </div>
+                    @if ($t->atendido_en)
+                        <span class="text-green-700">Atendido {{ $t->atendido_en->format('d/m/Y') }}</span>
+                    @elseif ($t->user_id === auth()->id())
+                        <form method="POST" action="{{ route('oficios.turnos.atender', [$oficio->id, $t->id]) }}">@csrf
+                            <x-primary-button>Marcar atendido</x-primary-button>
+                        </form>
+                    @else
+                        <span class="text-gray-500">Pendiente</span>
+                    @endif
+                </div>
+            @empty
+                <p class="text-sm text-gray-500">Sin turnar.</p>
+            @endforelse
+
+            @can('update', $oficio)
+                @if ($candidatos->isNotEmpty())
+                    <form method="POST" action="{{ route('oficios.turnos.store', $oficio->id) }}" class="border-t pt-3 space-y-2">
+                        @csrf
+                        <x-input-label for="usuarios" value="Turnar a (puedes elegir varios)" />
+                        <select id="usuarios" name="usuarios[]" multiple size="5" class="block w-full border-gray-300 rounded-md" required>
+                            @foreach ($candidatos as $c)<option value="{{ $c->id }}">{{ $c->name }}</option>@endforeach
+                        </select>
+                        <x-input-error :messages="$errors->get('usuarios')" />
+                        <x-input-label for="instrucciones" value="Instrucciones (opcional)" />
+                        <textarea id="instrucciones" name="instrucciones" rows="2" maxlength="1000" class="block w-full border-gray-300 rounded-md"></textarea>
+                        <x-primary-button>Turnar</x-primary-button>
+                    </form>
+                @endif
+            @endcan
+        </section>
+
         @can('update', $oficio)
             <form method="POST" action="{{ route('oficios.estado', $oficio->id) }}" class="bg-white p-6 shadow-sm rounded flex items-end gap-3">
                 @csrf @method('PUT')
