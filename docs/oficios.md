@@ -12,10 +12,23 @@ Sistema independiente del ecosistema (como Tickets y Dashboard). Plan completo e
 - Turnado a uno o varios usuarios con instrucciones (`TurnadoService`). Jefatura turna a cualquiera; Estacion solo a su gente (el servidor revalida los ids). Quien recibe un turno ve el oficio y lo marca atendido; cuando todos atienden, el oficio queda atendido.
 - Avisos dentro del sistema (canal database, pantalla /avisos y contador en el menu): al turnar y por vencimiento.
 - Vencimientos: `php artisan oficios:avisar-vencimientos [--simular]`, programado diario 08:00. Avisa a 3 dias, el dia y el primer dia vencido; una sola vez por tipo (tabla `oficio_avisos`); a turnados pendientes y a quien lo registro, solo cuentas activas.
-- Falta (fase 3): mandar los mismos avisos a Tickets por el puente HMAC y crear actividades. Requiere `oficios` en `EcosystemUrl::ALLOWED` de Tickets.
+
+## Fase 3 (parcial)
+Hecho en Oficios:
+- Puente con el portal (`/interno/portal/*`, firmado HMAC, mismo formato que Tickets/Dashboard): catalogo (roles y estaciones), alta/baja/cambio de rol de cuentas por `portal_user_id`, listado sin datos sensibles. Sin `ECOSISTEMA_PUENTE_SECRETO_PORTAL` las rutas no existen (404). Correo ya existente = 409 sin tocar esa cuenta. No se puede dar de baja a la ultima jefatura activa. Una baja cierra la sesion en la siguiente peticion.
+- La cuenta se crea con la MISMA contrasena (hash bcrypt del portal). Sin registro publico.
+Hecho fuera de este repo (ramas locales, sin push):
+- Portal `feature/oficios-subsistema`: entrada `oficios` en `config/subsistemas.php`, URL y secreto del puente; apagado hasta definir `SUBSISTEMA_OFICIOS_URL`.
+- Tickets `feature/oficios-url`: `/oficios` y `/avisos` permitidos en `EcosystemUrl`.
+
+Para encenderlo: mismo secreto en `PORTAL_PUENTE_SECRETO_OFICIOS` (portal) y `ECOSISTEMA_PUENTE_SECRETO_PORTAL` (Oficios), y definir las URLs en el portal.
 
 ## Pendiente
-- Fase 3: portal (subsistemas, SSO, aprovisionamiento HMAC), calendario, `EcosystemUrl` de Tickets, tutoriales.
+- Portal: el formulario de aprobacion solo pide estacion para el rol Estacion en Dashboard; falta extenderlo a `oficios` (vistas `users/_access-fields` y `access-wizard`, `ApproveUserRequest`). Sin eso, aprobar una cuenta Estacion de Oficios da 422.
+- Inicio unico (SSO) con el portal: por ahora se entra con la misma contrasena.
+- Avisos hacia Tickets: Tickets solo acepta avisos del Dashboard (`test_only_the_dashboard_may_send_notices`); hay que permitir `oficios` como origen y su equipo para actividades.
+- Calendario: capa de oficios por vencer.
+- Tutoriales del portal.
 - Fase 4: despliegue en el VPS (oficios.zonaorientetm.tech).
 - Cargar estaciones y claves de folio (tabla `estaciones`) y el ultimo consecutivo vigente.
 

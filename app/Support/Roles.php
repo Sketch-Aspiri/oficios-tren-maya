@@ -24,4 +24,13 @@ final class Roles
     public const ZONA = [self::JEFE_ZONA, self::ADMINISTRADOR, self::EDIFICIO];
 
     public const TODOS = [self::JEFE_ZONA, self::ADMINISTRADOR, self::EDIFICIO, self::ESTACION, self::PERSONAL];
+
+    /** Clave que usa el portal para cada rol => nombre del rol aqui. */
+    public const CLAVES = [
+        'jefe_zona' => self::JEFE_ZONA,
+        'administrador' => self::ADMINISTRADOR,
+        'edificio' => self::EDIFICIO,
+        'estacion' => self::ESTACION,
+        'personal' => self::PERSONAL,
+    ];
 }
